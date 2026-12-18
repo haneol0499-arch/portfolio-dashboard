@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 포트폴리오 대시보드</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --sub:#6b7280; --line:#e5e7ef; --accent:#4f46e5; --soft:#eef0ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header, main, footer { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding-top:48px; padding-bottom:8px; }
+  header h1 { margin:0 0 4px; font-size:28px; }
+  header p { margin:0; color:var(--sub); }
+  nav { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+  nav a { padding:6px 14px; border-radius:999px; background:var(--soft); color:var(--accent); text-decoration:none; font-size:14px; }
+  section { margin-top:32px; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+  .tag { display:inline-block; font-size:12px; padding:2px 10px; border-radius:999px; background:var(--soft); color:var(--accent); margin-right:4px; }
+  .todo { color:var(--sub); font-style:italic; }
+  dl { margin:0; display:grid; grid-template-columns:90px 1fr; gap:6px 12px; }
+  dt { color:var(--sub); }
+  dd { margin:0; }
+  .proj h3 { margin:8px 0 4px; font-size:17px; }
+  .proj p { margin:0 0 10px; color:var(--sub); font-size:14px; }
+  .proj a { font-size:14px; color:var(--accent); }
+  footer { padding:40px 20px; color:var(--sub); font-size:13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="name">이름을 적어 주세요</h1>
+  <p id="tagline">나만의 서비스를 만드는 중 · 창업 준비/진행 중</p>
+  <nav>
+    <a href="#intro">소개</a>
+    <a href="#strengths">강점</a>
+    <a href="#projects">프로젝트</a>
+    <a href="#contact">연락처</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 소개 -->
+  <section id="intro">
+    <h2>소개</h2>
+    <div class="card">
+      <dl id="introList"></dl>
+    </div>
+  </section>
+
+  <!-- 강점 -->
+  <section id="strengths">
+    <h2>강점</h2>
+    <div class="grid" id="strengthList"></div>
+  </section>
+
+  <!-- 프로젝트: DATA.projects 만 고치면 카드가 늘어납니다 -->
+  <section id="projects">
+    <h2>프로젝트</h2>
+    <div class="grid" id="projectList"></div>
+  </section>
+
+  <!-- 연락처 -->
+  <section id="contact">
+    <h2>연락처</h2>
+    <div class="card">
+      <dl id="contactList"></dl>
+    </div>
+  </section>
+</main>
+
+<footer>초안 · 회색 기울임 글씨는 아직 채워지지 않은 항목입니다.</footer>
+
+<script>
+// ====== 여기만 고치면 화면이 바뀝니다 ======
+const TODO = "(아직 안 적음)";
+const DATA = {
+  name: "조한얼",                       // 이름
+  intro: [
+    { label: "현재 상태", value: "창업 준비/진행 중" },
+    { label: "교육",     value: "부트캠프 초급반 AI 실습 중" },
+    { label: "경험",     value: "코딩·AI 조금 해봄" },
+    { label: "목표",     value: "나만의 서비스를 만들고 싶다" },
+    { label: "관심 분야", value: "영상, 게임, 음악" },
+    { label: "희망 직무", value: "" }
+  ],
+  strengths: [
+    { title: "다양한 관심사", desc: "좋아하는 것이 다양함" }
+  ],
+  projects: [
+    { title: "시트DB GAS 웹",       desc: "구글 시트를 DB로 쓰는 웹(GAS)",       status: "준비 중", link: "" },
+    { title: "나만의 콘텐츠",       desc: "스티치 디자인을 반영한 웹·앱",         status: "준비 중", link: "" },
+    { title: "포트폴리오 대시보드", desc: "결과물을 모아 늘려 가는 이 화면",       status: "초안",    link: "" }
+  ],
+  contact: [
+    { label: "이메일", value: "" },
+    { label: "GitHub", value: "" },
+    { label: "기타",   value: "" }
+  ]
+};
+// =========================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val = v => v ? esc(v) : `<span class="todo">${TODO}</span>`;
+const rows = list => list.map(r => `<dt>${esc(r.label)}</dt><dd>${val(r.value)}</dd>`).join("");
+
+$("name").innerHTML = DATA.name ? esc(DATA.name) : "내 포트폴리오";
+$("introList").innerHTML = rows(DATA.intro);
+$("contactList").innerHTML = rows(DATA.contact);
+
+$("strengthList").innerHTML = DATA.strengths.length
+  ? DATA.strengths.map(s => `<div class="card"><strong>${esc(s.title)}</strong><br>${esc(s.desc)}</div>`).join("")
+  : `<div class="card todo">강점을 아직 적지 않았습니다. DATA.strengths 에 추가하세요.</div>`;
+
+$("projectList").innerHTML = DATA.projects.map(p => `
+  <div class="card proj">
+    <span class="tag">${esc(p.status)}</span>
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.desc)}</p>
+    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">보러 가기 →</a>` : `<span class="todo">링크 없음</span>`}
+  </div>`).join("");
+</script>
+</body>
+</html>
