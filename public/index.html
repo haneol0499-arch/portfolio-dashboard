@@ -3,82 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>내 포트폴리오 대시보드</title>
+<title>조한얼 · 포트폴리오</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  :root { --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --sub:#6b7280; --line:#e5e7ef; --accent:#4f46e5; --soft:#eef0ff; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-  header, main, footer { max-width:960px; margin:0 auto; padding:0 20px; }
-  header { padding-top:48px; padding-bottom:8px; }
-  header h1 { margin:0 0 4px; font-size:28px; }
-  header p { margin:0; color:var(--sub); }
-  nav { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
-  nav a { padding:6px 14px; border-radius:999px; background:var(--soft); color:var(--accent); text-decoration:none; font-size:14px; }
-  section { margin-top:32px; }
-  h2 { font-size:20px; margin:0 0 12px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
-  .tag { display:inline-block; font-size:12px; padding:2px 10px; border-radius:999px; background:var(--soft); color:var(--accent); margin-right:4px; }
-  .todo { color:var(--sub); font-style:italic; }
-  dl { margin:0; display:grid; grid-template-columns:90px 1fr; gap:6px 12px; }
-  dt { color:var(--sub); }
-  dd { margin:0; }
-  .proj h3 { margin:8px 0 4px; font-size:17px; }
-  .proj p { margin:0 0 10px; color:var(--sub); font-size:14px; }
-  .proj a { font-size:14px; color:var(--accent); }
-  footer { padding:40px 20px; color:var(--sub); font-size:13px; }
+  :root {
+    --bg:#0b0b14; --ink:#f3f4ff; --sub:#9aa0b8; --line:rgba(255,255,255,.09);
+    --glass:rgba(255,255,255,.05); --a:#8b5cf6; --b:#22d3ee; --c:#f472b6;
+    --grad:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+  /* 떠다니는 빛 번짐 배경 */
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;pointer-events:none}
+  .b1{width:46vmax;height:46vmax;background:var(--a);top:-12vmax;left:-10vmax;animation:float1 18s ease-in-out infinite}
+  .b2{width:38vmax;height:38vmax;background:var(--b);bottom:-14vmax;right:-8vmax;animation:float2 22s ease-in-out infinite}
+  .b3{width:28vmax;height:28vmax;background:var(--c);top:40%;left:55%;opacity:.28;animation:float1 26s ease-in-out infinite reverse}
+  @keyframes float1{50%{transform:translate(8vmax,6vmax) scale(1.12)}}
+  @keyframes float2{50%{transform:translate(-7vmax,-5vmax) scale(.92)}}
+  /* 상단 스크롤 진행바 */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:20}
+  /* 메뉴 */
+  nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(20,20,34,.6);backdrop-filter:blur(14px)}
+  nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:7px 16px;border-radius:999px;transition:.25s}
+  nav a:hover,nav a.on{color:#fff;background:rgba(255,255,255,.1)}
+  main{max-width:1000px;margin:0 auto;padding:0 22px}
+  /* 히어로 */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .pill{align-self:flex-start;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--sub);margin-bottom:22px}
+  .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:8px;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+  h1{font-size:clamp(44px,9vw,92px);line-height:1.05;margin:0 0 18px;letter-spacing:-.03em;font-weight:800}
+  .grad{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s ease infinite}
+  @keyframes shift{50%{background-position:100% 50%}}
+  .lead{font-size:clamp(16px,2.2vw,20px);color:var(--sub);max-width:560px;min-height:3.3em}
+  .caret{display:inline-block;width:2px;height:1em;background:var(--b);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:13px 24px;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s}
+  .btn.main{background:var(--grad);color:#0b0b14;box-shadow:0 10px 30px -8px rgba(139,92,246,.7)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--glass)}
+  .btn:hover{transform:translateY(-3px)}
+  .scroll{position:absolute;bottom:28px;left:50%;color:var(--sub);font-size:12px;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(8px)}}
+  /* 섹션 */
+  section{padding:80px 0}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--b);text-transform:uppercase;font-weight:600}
+  h2{font-size:clamp(28px,5vw,44px);margin:6px 0 30px;letter-spacing:-.02em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .card{position:relative;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--glass);backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s;overflow:hidden;transform-style:preserve-3d}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.22),transparent 60%);opacity:0;transition:opacity .3s}
+  .card:hover{border-color:rgba(255,255,255,.22)}
+  .card:hover::before{opacity:1}
+  .card>*{position:relative}
+  /* 소개 목록 */
+  .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .fact small{display:block;color:var(--sub);font-size:12px;letter-spacing:.06em;margin-bottom:4px}
+  .fact b{font-weight:600;font-size:16px}
+  .todo{color:var(--sub);font-style:italic;font-weight:400}
+  /* 프로젝트 */
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;background:rgba(139,92,246,.18);color:#c4b5fd;margin-bottom:14px}
+  .proj h3{margin:0 0 6px;font-size:20px}
+  .proj p{margin:0 0 18px;color:var(--sub);font-size:15px}
+  .proj a{color:var(--b);text-decoration:none;font-weight:600;font-size:14px}
+  .proj a:hover{text-decoration:underline}
+  .num{position:absolute!important;top:14px;right:20px;font-size:54px;font-weight:800;color:rgba(255,255,255,.05)}
+  .str h3{margin:0 0 6px;font-size:19px}
+  .str p{margin:0;color:var(--sub)}
+  .ico{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+  footer{max-width:1000px;margin:0 auto;padding:40px 22px 60px;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
+  /* 스크롤 등장 모션 */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .rv.in{opacity:1;transform:none}
+  .rv.in.card:hover{transform:translateY(-6px)}
+  @media(max-width:560px){nav a{padding:7px 10px;font-size:13px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="bar"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-<header>
-  <h1 id="name">이름을 적어 주세요</h1>
-  <p id="tagline">나만의 서비스를 만드는 중 · 창업 준비/진행 중</p>
-  <nav>
-    <a href="#intro">소개</a>
-    <a href="#strengths">강점</a>
-    <a href="#projects">프로젝트</a>
-    <a href="#contact">연락처</a>
-  </nav>
-</header>
+<nav id="nav">
+  <a href="#top" class="on">홈</a><a href="#intro">소개</a><a href="#strengths">강점</a><a href="#projects">프로젝트</a><a href="#contact">연락처</a>
+</nav>
 
 <main>
-  <!-- 소개 -->
-  <section id="intro">
-    <h2>소개</h2>
-    <div class="card">
-      <dl id="introList"></dl>
+  <div class="hero" id="top" style="position:relative">
+    <span class="pill rv"><i></i><span id="status"></span></span>
+    <h1 class="rv" style="--d:.1s"><span id="hello">안녕하세요,</span><br><span class="grad" id="name"></span></h1>
+    <p class="lead rv" style="--d:.2s"><span id="typed"></span><span class="caret"></span></p>
+    <div class="cta rv" style="--d:.3s">
+      <a class="btn main" href="#projects">프로젝트 보기</a>
+      <a class="btn ghost" href="#contact">연락하기</a>
     </div>
+    <div class="scroll">SCROLL ↓</div>
+  </div>
+
+  <section id="intro">
+    <div class="eyebrow rv">About</div><h2 class="rv">소개</h2>
+    <div class="facts" id="introList"></div>
   </section>
 
-  <!-- 강점 -->
   <section id="strengths">
-    <h2>강점</h2>
+    <div class="eyebrow rv">Strengths</div><h2 class="rv">강점</h2>
     <div class="grid" id="strengthList"></div>
   </section>
 
-  <!-- 프로젝트: DATA.projects 만 고치면 카드가 늘어납니다 -->
   <section id="projects">
-    <h2>프로젝트</h2>
+    <div class="eyebrow rv">Projects</div><h2 class="rv">프로젝트</h2>
     <div class="grid" id="projectList"></div>
   </section>
 
-  <!-- 연락처 -->
   <section id="contact">
-    <h2>연락처</h2>
-    <div class="card">
-      <dl id="contactList"></dl>
-    </div>
+    <div class="eyebrow rv">Contact</div><h2 class="rv">연락처</h2>
+    <div class="facts" id="contactList"></div>
   </section>
 </main>
 
-<footer>초안 · 회색 기울임 글씨는 아직 채워지지 않은 항목입니다.</footer>
+<footer>© <span id="year"></span> <span id="foot"></span></footer>
 
 <script>
 // ====== 여기만 고치면 화면이 바뀝니다 ======
 const TODO = "(아직 안 적음)";
 const DATA = {
-  name: "조한얼",                       // 이름
+  name: "조한얼",
   intro: [
     { label: "현재 상태", value: "창업 준비/진행 중" },
     { label: "교육",     value: "부트캠프 초급반 AI 실습 중" },
@@ -106,23 +156,54 @@ const DATA = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const val = v => v ? esc(v) : `<span class="todo">${TODO}</span>`;
-const rows = list => list.map(r => `<dt>${esc(r.label)}</dt><dd>${val(r.value)}</dd>`).join("");
+const fact = (r, i) => `<div class="card fact rv" style="--d:${i*.06}s"><small>${esc(r.label)}</small><b>${r.label==="이메일"&&r.value?`<a href="mailto:${esc(r.value)}" style="color:inherit">${esc(r.value)}</a>`:val(r.value)}</b></div>`;
 
-$("name").innerHTML = DATA.name ? esc(DATA.name) : "내 포트폴리오";
-$("introList").innerHTML = rows(DATA.intro);
-$("contactList").innerHTML = rows(DATA.contact);
+const get = l => (DATA.intro.find(r => r.label === l) || {}).value;
+$("name").textContent = DATA.name || "내 포트폴리오";
+$("foot").textContent = DATA.name || "";
+$("year").textContent = new Date().getFullYear();
+$("status").textContent = get("현재 상태") || "포트폴리오 제작 중";
+$("introList").innerHTML = DATA.intro.map(fact).join("");
+$("contactList").innerHTML = DATA.contact.map(fact).join("");
 
 $("strengthList").innerHTML = DATA.strengths.length
-  ? DATA.strengths.map(s => `<div class="card"><strong>${esc(s.title)}</strong><br>${esc(s.desc)}</div>`).join("")
-  : `<div class="card todo">강점을 아직 적지 않았습니다. DATA.strengths 에 추가하세요.</div>`;
+  ? DATA.strengths.map((s,i) => `<div class="card str rv" style="--d:${i*.08}s"><div class="ico">✦</div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join("")
+  : `<div class="card rv todo">강점을 아직 적지 않았습니다.</div>`;
 
-$("projectList").innerHTML = DATA.projects.map(p => `
-  <div class="card proj">
+$("projectList").innerHTML = DATA.projects.map((p,i) => `
+  <div class="card proj rv" style="--d:${i*.1}s">
+    <span class="num">0${i+1}</span>
     <span class="tag">${esc(p.status)}</span>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.desc)}</p>
-    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">보러 가기 →</a>` : `<span class="todo">링크 없음</span>`}
+    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">보러 가기 →</a>` : `<span class="todo">링크 준비 중</span>`}
   </div>`).join("");
+
+// 타이핑 효과
+const line = [get("목표"), get("관심 분야") && `관심 분야: ${get("관심 분야")}`].filter(Boolean).join(" · ") || "";
+let k = 0; const t = $("typed");
+(function type(){ if(k <= line.length){ t.textContent = line.slice(0,k++); setTimeout(type, 55); } })();
+
+// 스크롤 등장 + 진행바 + 메뉴 강조
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+const links = [...document.querySelectorAll("nav a")];
+const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("bar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  let cur = 0; secs.forEach((s,i) => { if(s.getBoundingClientRect().top < innerHeight*.4) cur = i; });
+  links.forEach((a,i) => a.classList.toggle("on", i === cur));
+}, {passive:true});
+
+// 카드 위 마우스 빛 따라오기
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest && e.target.closest(".card"); if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
 </script>
 </body>
 </html>
