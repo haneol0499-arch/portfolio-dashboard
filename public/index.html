@@ -240,7 +240,7 @@
 
   // 버튼·메뉴를 누르면 부드럽게 미끄러지듯 이동
   (function(){
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = false;  // 윈도우 '애니메이션 효과' 설정이 꺼져 있어도 이 이동 모션은 항상 보이게 함
     const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;   // 천천히 출발, 천천히 도착
     let raf;
     function glide(targetY){
@@ -249,13 +249,14 @@
       if (reduce || Math.abs(dist) < 2) { scrollTo(0, targetY); return; }
       const dur = Math.min(1400, Math.max(700, Math.abs(dist) * .6));
       const t0 = performance.now();
-      const stop = () => cancelAnimationFrame(raf);
-      addEventListener('wheel', stop, {once:true, passive:true});
-      addEventListener('touchstart', stop, {once:true, passive:true});
+      const stop = () => { if (performance.now() - t0 > 250) { cancelAnimationFrame(raf); off(); } };  // 시작 직후 남은 휠 신호는 무시
+      const off = () => { removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+      addEventListener('wheel', stop, {passive:true});
+      addEventListener('touchstart', stop, {passive:true});
       (function step(now){
         const t = Math.min(1, (now - t0) / dur);
         scrollTo(0, startY + dist * ease(t));
-        if (t < 1) raf = requestAnimationFrame(step);
+        if (t < 1) raf = requestAnimationFrame(step); else off();
       })(t0);
     }
     document.querySelectorAll('a[href^="#"]').forEach(a => {
