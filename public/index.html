@@ -1,236 +1,516 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>조한얼 · 포트폴리오</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<html class="dark scroll-smooth" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>조한얼 | 크리에이티브 스튜디오 포트폴리오</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#343439",
+            "inverse-on-surface": "#2f3035",
+            "surface": "#121317",
+            "secondary-fixed": "#ffddb8",
+            "on-background": "#e3e2e8",
+            "on-secondary-container": "#5b3800",
+            "on-secondary": "#472a00",
+            "on-surface": "#e3e2e8",
+            "tertiary-fixed": "#ffdadc",
+            "background": "#121317",
+            "on-secondary-fixed": "#2a1700",
+            "tertiary-fixed-dim": "#ffb2b9",
+            "secondary-container": "#ee9800",
+            "on-secondary-fixed-variant": "#653e00",
+            "on-tertiary-fixed-variant": "#891933",
+            "on-primary": "#00363e",
+            "primary-container": "#22d3ee",
+            "error": "#ffb4ab",
+            "outline": "#859397",
+            "on-primary-container": "#005763",
+            "secondary": "#ffb95f",
+            "surface-container-low": "#1a1b20",
+            "surface-tint": "#2fd9f4",
+            "on-surface-variant": "#bbc9cd",
+            "primary": "#8aebff",
+            "on-error": "#690005",
+            "inverse-surface": "#e3e2e8",
+            "primary-fixed": "#a2eeff",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#343439",
+            "tertiary": "#ffd2d5",
+            "surface-container": "#1f1f24",
+            "surface-container-lowest": "#0d0e12",
+            "error-container": "#93000a",
+            "tertiary-container": "#ffaab2",
+            "on-tertiary-fixed": "#400010",
+            "secondary-fixed-dim": "#ffb95f",
+            "on-primary-fixed-variant": "#004e5a",
+            "surface-bright": "#38393e",
+            "surface-container-high": "#292a2e",
+            "on-primary-fixed": "#001f25",
+            "primary-fixed-dim": "#2fd9f4",
+            "on-tertiary-container": "#94223a",
+            "on-tertiary": "#67001f",
+            "outline-variant": "#3c494c",
+            "inverse-primary": "#006877",
+            "surface-dim": "#121317"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "margin": "3rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Noto Sans", "Noto Sans KR", "sans-serif"],
+            "headline-lg-mobile": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
+            "body-lg": ["Noto Sans", "Noto Sans KR", "sans-serif"],
+            "headline-md": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
+            "headline-sm": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
+            "title-md": ["Noto Sans", "Noto Sans KR", "sans-serif"],
+            "label-md": ["Noto Sans", "Noto Sans KR", "sans-serif"],
+            "label-lg": ["Noto Sans", "Noto Sans KR", "sans-serif"],
+            "title-lg": ["Noto Sans", "Noto Sans KR", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
+            "display-lg": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
+            "display-lg-mobile": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
+            "body-md": ["Noto Sans", "Noto Sans KR", "sans-serif"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "display-lg-mobile": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
 <style>
-  :root {
-    --bg:#0b0b14; --ink:#f3f4ff; --sub:#9aa0b8; --line:rgba(255,255,255,.09);
-    --glass:rgba(255,255,255,.05); --a:#8b5cf6; --b:#22d3ee; --c:#f472b6;
-    --grad:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c));
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
-  /* 떠다니는 빛 번짐 배경 */
-  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;pointer-events:none}
-  .b1{width:46vmax;height:46vmax;background:var(--a);top:-12vmax;left:-10vmax;animation:float1 18s ease-in-out infinite}
-  .b2{width:38vmax;height:38vmax;background:var(--b);bottom:-14vmax;right:-8vmax;animation:float2 22s ease-in-out infinite}
-  .b3{width:28vmax;height:28vmax;background:var(--c);top:40%;left:55%;opacity:.28;animation:float1 26s ease-in-out infinite reverse}
-  @keyframes float1{50%{transform:translate(8vmax,6vmax) scale(1.12)}}
-  @keyframes float2{50%{transform:translate(-7vmax,-5vmax) scale(.92)}}
-  /* 상단 스크롤 진행바 */
-  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:20}
-  /* 메뉴 */
-  nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(20,20,34,.6);backdrop-filter:blur(14px)}
-  nav a{color:var(--sub);text-decoration:none;font-size:14px;padding:7px 16px;border-radius:999px;transition:.25s}
-  nav a:hover,nav a.on{color:#fff;background:rgba(255,255,255,.1)}
-  main{max-width:1000px;margin:0 auto;padding:0 22px}
-  /* 히어로 */
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-  .pill{align-self:flex-start;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--sub);margin-bottom:22px}
-  .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:8px;animation:pulse 1.8s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
-  h1{font-size:clamp(44px,9vw,92px);line-height:1.05;margin:0 0 18px;letter-spacing:-.03em;font-weight:800}
-  .grad{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s ease infinite}
-  @keyframes shift{50%{background-position:100% 50%}}
-  .lead{font-size:clamp(16px,2.2vw,20px);color:var(--sub);max-width:560px;min-height:3.3em}
-  .caret{display:inline-block;width:2px;height:1em;background:var(--b);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-  .btn{padding:13px 24px;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s}
-  .btn.main{background:var(--grad);color:#0b0b14;box-shadow:0 10px 30px -8px rgba(139,92,246,.7)}
-  .btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--glass)}
-  .btn:hover{transform:translateY(-3px)}
-  .scroll{position:absolute;bottom:28px;left:50%;color:var(--sub);font-size:12px;animation:bob 2s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(8px)}}
-  /* 섹션 */
-  section{padding:80px 0}
-  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--b);text-transform:uppercase;font-weight:600}
-  h2{font-size:clamp(28px,5vw,44px);margin:6px 0 30px;letter-spacing:-.02em}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-  .card{position:relative;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--glass);backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s;overflow:hidden;transform-style:preserve-3d}
-  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.22),transparent 60%);opacity:0;transition:opacity .3s}
-  .card:hover{border-color:rgba(255,255,255,.22)}
-  .card:hover::before{opacity:1}
-  .card>*{position:relative}
-  /* 소개 목록 */
-  .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-  .fact small{display:block;color:var(--sub);font-size:12px;letter-spacing:.06em;margin-bottom:4px}
-  .fact b{font-weight:600;font-size:16px}
-  .todo{color:var(--sub);font-style:italic;font-weight:400}
-  /* 프로젝트 */
-  .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;background:rgba(139,92,246,.18);color:#c4b5fd;margin-bottom:14px}
-  .proj h3{margin:0 0 6px;font-size:20px}
-  .proj p{margin:0 0 18px;color:var(--sub);font-size:15px}
-  .proj a{color:var(--b);text-decoration:none;font-weight:600;font-size:14px}
-  .proj a:hover{text-decoration:underline}
-  .shot{display:block;margin:-24px -24px 18px;aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
-  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-  .card:hover .shot img{transform:scale(1.07)}
-  .proj .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-  .proj .meta span{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-  .sub{margin:34px 0 14px;font-size:15px;color:var(--sub);font-weight:600;letter-spacing:.04em}
-  .sub:first-child{margin-top:0}
-  .num{position:absolute!important;top:14px;right:20px;font-size:54px;font-weight:800;color:rgba(255,255,255,.05)}
-  .str h3{margin:0 0 6px;font-size:19px}
-  .str p{margin:0;color:var(--sub)}
-  .ico{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-  footer{max-width:1000px;margin:0 auto;padding:40px 22px 60px;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
-  /* 스크롤 등장 모션 */
-  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
-  .rv.in{opacity:1;transform:none}
-  .rv.in.card:hover{transform:translateY(-6px)}
-  @media(max-width:560px){nav a{padding:7px 10px;font-size:13px}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .studio-glow-cyan {
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.08) 0%, rgba(18, 19, 23, 0) 70%);
+    }
+    .studio-glow-amber {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 185, 95, 0.06) 0%, rgba(18, 19, 23, 0) 70%);
+    }
+  </style>
 </head>
-<body>
-<div id="bar"></div>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-
-<nav id="nav">
-  <a href="#top" class="on">홈</a><a href="#intro">소개</a><a href="#strengths">강점</a><a href="#projects">프로젝트</a><a href="#contact">연락처</a>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- 1. Sticky Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-4">
+<a class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface tracking-tight hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#home">
+        조한얼
+      </a>
+<!-- Desktop Navigation -->
+<div class="hidden md:flex items-center gap-8">
+<a class="nav-link text-primary dark:text-primary font-label-lg text-label-lg hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" data-nav-link="home" href="#home">홈</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" data-nav-link="about" href="#about">소개</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" data-nav-link="strengths" href="#strengths">강점</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" data-nav-link="projects" href="#projects">프로젝트</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" data-nav-link="contact" href="#contact">연락처</a>
+</div>
+<!-- Mobile Menu Button -->
+<button aria-label="메뉴 열기" class="md:hidden p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
 </nav>
-
-<main>
-  <div class="hero" id="top" style="position:relative">
-    <span class="pill rv"><i></i><span id="status"></span></span>
-    <h1 class="rv" style="--d:.1s"><span id="hello">안녕하세요,</span><br><span class="grad" id="name"></span></h1>
-    <p class="lead rv" style="--d:.2s"><span id="typed"></span><span class="caret"></span></p>
-    <div class="cta rv" style="--d:.3s">
-      <a class="btn main" href="#projects">프로젝트 보기</a>
-      <a class="btn ghost" href="#contact">연락하기</a>
-    </div>
-    <div class="scroll">SCROLL ↓</div>
-  </div>
-
-  <section id="intro">
-    <div class="eyebrow rv">About</div><h2 class="rv">소개</h2>
-    <div class="facts" id="introList"></div>
-  </section>
-
-  <section id="strengths">
-    <div class="eyebrow rv">Strengths</div><h2 class="rv">강점</h2>
-    <div class="grid" id="strengthList"></div>
-  </section>
-
-  <section id="projects">
-    <div class="eyebrow rv">Projects</div><h2 class="rv">프로젝트</h2>
-    <div class="grid" id="projectList"></div>
-  </section>
-
-  <section id="contact">
-    <div class="eyebrow rv">Contact</div><h2 class="rv">연락처</h2>
-    <div class="facts" id="contactList"></div>
-  </section>
+<!-- Mobile Dropdown Menu -->
+<div class="hidden md:hidden bg-surface-container-low/95 backdrop-blur-md px-6 py-4 space-y-3" id="mobile-menu">
+<a class="block py-2 text-primary font-label-lg text-label-lg" href="#home">홈</a>
+<a class="block py-2 text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-colors" href="#about">소개</a>
+<a class="block py-2 text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-colors" href="#strengths">강점</a>
+<a class="block py-2 text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-colors" href="#projects">프로젝트</a>
+<a class="block py-2 text-on-surface-variant hover:text-primary font-label-lg text-label-lg transition-colors" href="#contact">연락처</a>
+</div>
+</header>
+<main class="relative overflow-hidden">
+<!-- Ambient Studio Backlighting -->
+<div class="pointer-events-none fixed inset-0 z-0">
+<div class="absolute -top-40 left-1/4 w-[600px] h-[600px] studio-glow-cyan rounded-full"></div>
+<div class="absolute top-1/2 -right-40 w-[500px] h-[500px] studio-glow-amber rounded-full"></div>
+</div>
+<!-- 2. 히어로 (Hero) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-24 md:pt-32 md:pb-36" id="home">
+<div class="max-w-4xl reveal-on-scroll is-visible">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60 mb-8">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">CREATIVE STUDIO &amp; AI BUILDER</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface tracking-tight mb-6">
+          조한얼
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10 leading-relaxed">
+          창업을 준비하며 부트캠프에서 AI를 배우고 있어요. 영상·게임·음악 분야의 나만의 서비스를 만들고 싶습니다.
+        </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:bg-primary transition-colors duration-200 active:scale-95" href="#projects">
+<span>프로젝트 보기</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-transparent border border-outline-variant text-on-surface font-label-lg text-label-lg hover:border-primary-container/60 hover:text-primary transition-colors duration-200 active:scale-95" href="#contact">
+<span>연락하기</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 3. 소개 (About) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-28" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start reveal-on-scroll">
+<div class="lg:col-span-4">
+<span class="font-label-md text-label-md text-primary block mb-3">01 / ABOUT</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md text-on-surface">
+            소개
+          </h2>
+</div>
+<div class="lg:col-span-8 bg-surface-container-low/80 backdrop-blur-md border border-outline-variant/50 rounded-xl p-6 md:p-10">
+<p class="font-body-lg text-body-lg text-on-surface mb-6 leading-relaxed">
+            안녕하세요, 창업을 준비하고 있는 <span class="text-primary font-semibold">조한얼</span>입니다.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+            지금은 부트캠프 초급반에서 AI 실습을 하고 있고, 코딩과 AI는 조금 해 본 단계입니다.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            목표는 <span class="text-on-surface font-medium">나만의 서비스</span>를 만드는 것이고, 관심 분야는 영상·게임·음악입니다.
+          </p>
+<div class="mt-8 pt-6 border-t border-outline-variant/40 grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-outline block mb-1">현재 상태</span>
+<span class="font-title-md text-title-md text-on-surface">창업 준비/진행 중</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline block mb-1">교육</span>
+<span class="font-title-md text-title-md text-on-surface">부트캠프 초급반 AI 실습 중</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline block mb-1">관심 분야</span>
+<span class="font-title-md text-title-md text-on-surface">영상 · 게임 · 음악</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. 강점 (Strengths) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-28" id="strengths">
+<div class="mb-12 reveal-on-scroll">
+<span class="font-label-md text-label-md text-primary block mb-3">02 / STRENGTHS</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md text-on-surface">
+          강점
+        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="reveal-on-scroll bg-surface-container-low border border-outline-variant/50 hover:border-primary-container/50 rounded-xl p-6 md:p-8 transition-colors duration-300 flex flex-col justify-between">
+<div>
+<div class="w-11 h-11 rounded-lg bg-surface-container border border-outline-variant/60 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined">interests</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-3">다양한 관심사</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">좋아하는 것이 다양함</p>
+</div>
+</div>
+<!-- Card 2: 준비 중 -->
+<div class="reveal-on-scroll bg-surface-container-low/60 border border-outline-variant/40 rounded-xl p-6 md:p-8 flex flex-col justify-between">
+<div>
+<div class="w-11 h-11 rounded-lg bg-surface-container border border-outline-variant/60 flex items-center justify-center text-on-surface-variant mb-6">
+<span class="material-symbols-outlined">hourglass_empty</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-3">추가 강점</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">더 적을 예정입니다.</p>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline">상태</span>
+<span class="font-label-md text-label-md text-secondary">준비 중</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. 프로젝트 (Projects) — CENTERPIECE SECTION -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-32" id="projects">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-on-scroll">
+<div>
+<span class="font-label-md text-label-md text-primary block mb-3">03 / FEATURED PROJECTS</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+            프로젝트
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          직접 기획하고 구현한 게임과 크리에이티브 앱 프로젝트입니다.
+        </p>
+</div>
+<div class="space-y-12">
+<!-- Project 1: 철도 길드 (Large Featured Card) -->
+<article class="reveal-on-scroll group bg-surface-container-low border border-outline-variant/60 hover:border-primary-container/50 rounded-xl overflow-hidden transition-colors duration-300">
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<!-- Large Screenshot Preview -->
+<div class="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500" alt="철도 길드 게임 시작 화면" loading="lazy" src="shots/trackline-sigma.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-surface-container-low/60 pointer-events-none"></div>
+</div>
+<!-- Project Details -->
+<div class="lg:col-span-5 p-6 md:p-10 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-5">
+<span class="px-3 py-1 rounded-full bg-surface-container border border-primary-container/50 text-primary font-label-md text-label-md">
+                    배포 완료
+                  </span>
+<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    보드게임
+                  </span>
+<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    AI 대전
+                  </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">
+                  철도 길드
+                </h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                  증기와 황동의 대륙 횡단 노선 경쟁을 다룬 철도 보드게임. 빠른 게임, 방 만들기, AI 대전 모드가 있어요.
+                </p>
+</div>
+<div class="pt-6 border-t border-outline-variant/40 flex items-center justify-between">
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:bg-primary transition-colors duration-200 active:scale-95" href="https://trackline-sigma.vercel.app/" target="_blank" rel="noopener">
+<span>직접 써 보기</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+<!-- Project 2 & 3: 2-Column Large Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Project 2: FILMTONE -->
+<article class="reveal-on-scroll group bg-surface-container-low border border-outline-variant/60 hover:border-primary-container/50 rounded-xl overflow-hidden transition-colors duration-300 flex flex-col">
+<!-- Large Screenshot Preview -->
+<div class="relative aspect-[16/10] bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500" alt="FILMTONE 사진 편집 앱 화면" loading="lazy" src="shots/filmtone-beige.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low/70 via-transparent to-transparent pointer-events-none"></div>
+</div>
+<div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-4">
+<span class="px-3 py-1 rounded-full bg-surface-container border border-primary-container/50 text-primary font-label-md text-label-md">
+                    배포 완료
+                  </span>
+<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    사진 편집
+                  </span>
+<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    AI 편집
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">
+                  FILMTONE
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                  필름·시네마 색감을 입히는 사진 편집 앱. 프리셋 필터를 고르거나 참고 사진의 색감을 입힐 수 있고, 사진은 브라우저 안에서만 처리돼요.
+                </p>
+</div>
+<div class="pt-5 border-t border-outline-variant/40">
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:bg-primary transition-colors duration-200 active:scale-95" href="https://filmtone-beige.vercel.app/" target="_blank" rel="noopener">
+<span>직접 써 보기</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Project 3: 탄막 슈터 -->
+<article class="reveal-on-scroll group bg-surface-container-low border border-outline-variant/60 hover:border-primary-container/50 rounded-xl overflow-hidden transition-colors duration-300 flex flex-col">
+<!-- Large Screenshot Preview -->
+<div class="relative aspect-[16/10] bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500" alt="탄막 슈터 기체 선택 화면" loading="lazy" src="shots/bullet-hell-game-xi.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low/70 via-transparent to-transparent pointer-events-none"></div>
+</div>
+<div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex flex-wrap items-center gap-2 mb-4">
+<span class="px-3 py-1 rounded-full bg-surface-container border border-primary-container/50 text-primary font-label-md text-label-md">
+                    배포 완료
+                  </span>
+<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    탄막 게임
+                  </span>
+<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                    기체 해금
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">
+                  탄막 슈터
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                  골드로 새 기체를 해금하고 서브 기체를 강화하며 즐기는 탄막 슈팅 게임. 기체마다 공격 방식과 능력이 달라요.
+                </p>
+</div>
+<div class="pt-5 border-t border-outline-variant/40">
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:bg-primary transition-colors duration-200 active:scale-95" href="https://bullet-hell-game-xi.vercel.app/" target="_blank" rel="noopener">
+<span>직접 써 보기</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+<h3 class="font-label-md text-label-md text-outline mt-16 mb-4 reveal-on-scroll">그 외</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<article class="reveal-on-scroll bg-surface-container-low/70 border border-outline-variant/50 rounded-xl p-6 md:p-8">
+<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-secondary font-label-md text-label-md">준비 중</span>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-4 mb-2">시트DB GAS 웹</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">구글 시트를 DB로 쓰는 웹(GAS)</p>
+</article>
+<article class="reveal-on-scroll bg-surface-container-low/70 border border-outline-variant/50 hover:border-primary-container/50 rounded-xl p-6 md:p-8 transition-colors duration-300">
+<span class="px-3 py-1 rounded-full bg-surface-container border border-primary-container/50 text-primary font-label-md text-label-md">공개 중</span>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-4 mb-2">포트폴리오 대시보드</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">결과물을 모아 늘려 가는 이 화면</p>
+<a class="text-primary font-label-lg text-label-lg hover:underline" href="https://portfolio-dashboard-haneol.web.app" target="_blank" rel="noopener">주소 열기 →</a>
+</article>
+</div>
+</div>
+</section>
+<!-- 6. 연락처 (Contact) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-28" id="contact">
+<div class="bg-surface-container-low border border-outline-variant/50 rounded-xl p-8 md:p-12 reveal-on-scroll">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-5">
+<span class="font-label-md text-label-md text-primary block mb-3">04 / CONTACT</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md text-on-surface mb-4">
+              연락처
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              협업 및 서비스 관련 문의 채널을 정리하고 있습니다.
+            </p>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-5 rounded-lg bg-surface-container border border-outline-variant/40">
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="font-label-md text-label-md">이메일</span>
+</div>
+<a class="font-title-md text-title-md text-primary hover:underline" href="mailto:chgksdjf@gmail.com">chgksdjf@gmail.com</a>
+</div>
+<div class="p-5 rounded-lg bg-surface-container border border-outline-variant/40">
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[18px]">code</span>
+<span class="font-label-md text-label-md">GitHub</span>
+</div>
+<p class="font-title-md text-title-md text-secondary">준비 중</p>
+</div>
+<div class="p-5 rounded-lg bg-surface-container border border-outline-variant/40 sm:col-span-2">
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span class="font-label-md text-label-md">소셜 채널</span>
+</div>
+<p class="font-title-md text-title-md text-secondary">준비 중</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 </main>
-
-<footer>© <span id="year"></span> <span id="foot"></span></footer>
-
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant dark:border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 w-full max-w-7xl mx-auto px-6 md:px-12 py-8">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface">조한얼</span>
+<span class="font-body-md text-body-md text-on-surface-variant">© 2026 조한얼. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" href="#home">홈</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" href="#about">소개</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" href="#strengths">강점</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" href="#projects">프로젝트</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200 active:scale-95" href="#contact">연락처</a>
+</div>
+</div>
+</footer>
 <script>
-// ====== 여기만 고치면 화면이 바뀝니다 ======
-const TODO = "(아직 안 적음)";
-const DATA = {
-  name: "조한얼",
-  intro: [
-    { label: "현재 상태", value: "창업 준비/진행 중" },
-    { label: "교육",     value: "부트캠프 초급반 AI 실습 중" },
-    { label: "경험",     value: "코딩·AI 조금 해봄" },
-    { label: "목표",     value: "나만의 서비스를 만들고 싶다" },
-    { label: "관심 분야", value: "영상, 게임, 음악" },
-    { label: "희망 직무", value: "" }
-  ],
-  strengths: [
-    { title: "다양한 관심사", desc: "좋아하는 것이 다양함" }
-  ],
-  projects: [
-    // group 이 같은 프로젝트끼리 묶여 보입니다. img 는 public/shots 안의 캡처 파일입니다.
-    { group: "나만의 콘텐츠", title: "철도 길드 (Trackline)", status: "배포 완료",
-      desc: "증기와 황동의 대륙 횡단 노선 경쟁을 다룬 철도 보드게임. 빠른 게임, 방 만들기, AI 대전 모드가 있어요.",
-      tags: ["보드게임", "AI 대전", "멀티플레이"],
-      img: "shots/trackline-sigma.png", link: "https://trackline-sigma.vercel.app/" },
-    { group: "나만의 콘텐츠", title: "FILMTONE", status: "배포 완료",
-      desc: "필름·시네마 색감을 입히는 사진 편집 앱. 프리셋 필터를 고르거나 참고 사진의 색감을 그대로 입힐 수 있고, 사진은 브라우저 안에서만 처리돼요.",
-      tags: ["사진 편집", "필름 프리셋", "AI 편집"],
-      img: "shots/filmtone-beige.png", link: "https://filmtone-beige.vercel.app/" },
-    { group: "나만의 콘텐츠", title: "탄막 슈터", status: "배포 완료",
-      desc: "골드로 새 기체를 해금하고 서브 기체를 강화하며 즐기는 탄막 슈팅 게임. 기체마다 공격 방식과 능력이 달라요.",
-      tags: ["탄막 게임", "기체 해금", "강화"],
-      img: "shots/bullet-hell-game-xi.png", link: "https://bullet-hell-game-xi.vercel.app/" },
-    { group: "그 외", title: "시트DB GAS 웹", desc: "구글 시트를 DB로 쓰는 웹(GAS)", status: "준비 중", link: "" },
-    { group: "그 외", title: "포트폴리오 대시보드", desc: "결과물을 모아 늘려 가는 이 화면", status: "공개 중", link: "https://portfolio-dashboard-haneol.web.app" }
-  ],
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
 
-  contact: [
-    { label: "이메일", value: "chgksdjf@gmail.com" },
-    { label: "GitHub", value: "" },
-    { label: "기타",   value: "" }
-  ]
-};
-// =========================================
+    // Smooth scroll-triggered reveal animations
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const val = v => v ? esc(v) : `<span class="todo">${TODO}</span>`;
-const fact = (r, i) => `<div class="card fact rv" style="--d:${i*.06}s"><small>${esc(r.label)}</small><b>${r.label==="이메일"&&r.value?`<a href="mailto:${esc(r.value)}" style="color:inherit">${esc(r.value)}</a>`:val(r.value)}</b></div>`;
+    revealElements.forEach(el => revealObserver.observe(el));
 
-const get = l => (DATA.intro.find(r => r.label === l) || {}).value;
-$("name").textContent = DATA.name || "내 포트폴리오";
-$("foot").textContent = DATA.name || "";
-$("year").textContent = new Date().getFullYear();
-$("status").textContent = get("현재 상태") || "포트폴리오 제작 중";
-$("introList").innerHTML = DATA.intro.map(fact).join("");
-$("contactList").innerHTML = DATA.contact.map(fact).join("");
+    // Active navigation highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            if (link.dataset.navLink === id) {
+              link.classList.remove('text-on-surface-variant', 'dark:text-on-surface-variant');
+              link.classList.add('text-primary', 'dark:text-primary');
+            } else {
+              link.classList.remove('text-primary', 'dark:text-primary');
+              link.classList.add('text-on-surface-variant', 'dark:text-on-surface-variant');
+            }
+          });
+        }
+      });
+    }, {
+      threshold: 0.35
+    });
 
-$("strengthList").innerHTML = DATA.strengths.length
-  ? DATA.strengths.map((s,i) => `<div class="card str rv" style="--d:${i*.08}s"><div class="ico">✦</div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join("")
-  : `<div class="card rv todo">강점을 아직 적지 않았습니다.</div>`;
-
-let n = 0, lastGroup = null;
-$("projectList").innerHTML = DATA.projects.map(p => {
-  const head = p.group !== lastGroup ? `<h3 class="sub rv" style="grid-column:1/-1">${esc(p.group||"")}</h3>` : "";
-  lastGroup = p.group;
-  const i = n++;
-  return head + `
-  <div class="card proj rv" style="--d:${(i%3)*.1}s">
-    ${p.img ? `<a class="shot" href="${esc(p.link)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.title)} 화면" loading="lazy"></a>` : `<span class="num">0${i+1}</span>`}
-    <span class="tag">${esc(p.status)}</span>
-    <h3>${esc(p.title)}</h3>
-    <p>${esc(p.desc)}</p>
-    ${p.tags ? `<div class="meta">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
-    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">직접 써 보기 →</a>` : `<span class="todo">링크 준비 중</span>`}
-  </div>`;
-}).join("");
-
-// 타이핑 효과
-const line = [get("목표"), get("관심 분야") && `관심 분야: ${get("관심 분야")}`].filter(Boolean).join(" · ") || "";
-let k = 0; const t = $("typed");
-(function type(){ if(k <= line.length){ t.textContent = line.slice(0,k++); setTimeout(type, 55); } })();
-
-// 스크롤 등장 + 진행바 + 메뉴 강조
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
-
-const links = [...document.querySelectorAll("nav a")];
-const secs = links.map(a => document.querySelector(a.getAttribute("href")));
-addEventListener("scroll", () => {
-  const h = document.documentElement;
-  $("bar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  let cur = 0; secs.forEach((s,i) => { if(s.getBoundingClientRect().top < innerHeight*.4) cur = i; });
-  links.forEach((a,i) => a.classList.toggle("on", i === cur));
-}, {passive:true});
-
-// 카드 위 마우스 빛 따라오기
-document.addEventListener("pointermove", e => {
-  const c = e.target.closest && e.target.closest(".card"); if(!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-  c.style.setProperty("--my", (e.clientY - r.top) + "px");
-});
-</script>
-</body>
-</html>
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
+</body></html>
