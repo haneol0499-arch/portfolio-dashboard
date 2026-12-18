@@ -68,6 +68,13 @@
   .proj p{margin:0 0 18px;color:var(--sub);font-size:15px}
   .proj a{color:var(--b);text-decoration:none;font-weight:600;font-size:14px}
   .proj a:hover{text-decoration:underline}
+  .shot{display:block;margin:-24px -24px 18px;aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .shot img{transform:scale(1.07)}
+  .proj .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .proj .meta span{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .sub{margin:34px 0 14px;font-size:15px;color:var(--sub);font-weight:600;letter-spacing:.04em}
+  .sub:first-child{margin-top:0}
   .num{position:absolute!important;top:14px;right:20px;font-size:54px;font-weight:800;color:rgba(255,255,255,.05)}
   .str h3{margin:0 0 6px;font-size:19px}
   .str p{margin:0;color:var(--sub)}
@@ -141,10 +148,23 @@ const DATA = {
     { title: "다양한 관심사", desc: "좋아하는 것이 다양함" }
   ],
   projects: [
-    { title: "시트DB GAS 웹",       desc: "구글 시트를 DB로 쓰는 웹(GAS)",       status: "준비 중", link: "" },
-    { title: "나만의 콘텐츠",       desc: "스티치 디자인을 반영한 웹·앱",         status: "준비 중", link: "" },
-    { title: "포트폴리오 대시보드", desc: "결과물을 모아 늘려 가는 이 화면",       status: "초안",    link: "" }
+    // group 이 같은 프로젝트끼리 묶여 보입니다. img 는 public/shots 안의 캡처 파일입니다.
+    { group: "나만의 콘텐츠", title: "철도 길드 (Trackline)", status: "배포 완료",
+      desc: "증기와 황동의 대륙 횡단 노선 경쟁을 다룬 철도 보드게임. 빠른 게임, 방 만들기, AI 대전 모드가 있어요.",
+      tags: ["보드게임", "AI 대전", "멀티플레이"],
+      img: "shots/trackline-sigma.png", link: "https://trackline-sigma.vercel.app/" },
+    { group: "나만의 콘텐츠", title: "FILMTONE", status: "배포 완료",
+      desc: "필름·시네마 색감을 입히는 사진 편집 앱. 프리셋 필터를 고르거나 참고 사진의 색감을 그대로 입힐 수 있고, 사진은 브라우저 안에서만 처리돼요.",
+      tags: ["사진 편집", "필름 프리셋", "AI 편집"],
+      img: "shots/filmtone-beige.png", link: "https://filmtone-beige.vercel.app/" },
+    { group: "나만의 콘텐츠", title: "탄막 슈터", status: "배포 완료",
+      desc: "골드로 새 기체를 해금하고 서브 기체를 강화하며 즐기는 탄막 슈팅 게임. 기체마다 공격 방식과 능력이 달라요.",
+      tags: ["탄막 게임", "기체 해금", "강화"],
+      img: "shots/bullet-hell-game-xi.png", link: "https://bullet-hell-game-xi.vercel.app/" },
+    { group: "그 외", title: "시트DB GAS 웹", desc: "구글 시트를 DB로 쓰는 웹(GAS)", status: "준비 중", link: "" },
+    { group: "그 외", title: "포트폴리오 대시보드", desc: "결과물을 모아 늘려 가는 이 화면", status: "초안", link: "" }
   ],
+
   contact: [
     { label: "이메일", value: "chgksdjf@gmail.com" },
     { label: "GitHub", value: "" },
@@ -170,14 +190,21 @@ $("strengthList").innerHTML = DATA.strengths.length
   ? DATA.strengths.map((s,i) => `<div class="card str rv" style="--d:${i*.08}s"><div class="ico">✦</div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join("")
   : `<div class="card rv todo">강점을 아직 적지 않았습니다.</div>`;
 
-$("projectList").innerHTML = DATA.projects.map((p,i) => `
-  <div class="card proj rv" style="--d:${i*.1}s">
-    <span class="num">0${i+1}</span>
+let n = 0, lastGroup = null;
+$("projectList").innerHTML = DATA.projects.map(p => {
+  const head = p.group !== lastGroup ? `<h3 class="sub rv" style="grid-column:1/-1">${esc(p.group||"")}</h3>` : "";
+  lastGroup = p.group;
+  const i = n++;
+  return head + `
+  <div class="card proj rv" style="--d:${(i%3)*.1}s">
+    ${p.img ? `<a class="shot" href="${esc(p.link)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.title)} 화면" loading="lazy"></a>` : `<span class="num">0${i+1}</span>`}
     <span class="tag">${esc(p.status)}</span>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.desc)}</p>
-    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">보러 가기 →</a>` : `<span class="todo">링크 준비 중</span>`}
-  </div>`).join("");
+    ${p.tags ? `<div class="meta">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+    ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">직접 써 보기 →</a>` : `<span class="todo">링크 준비 중</span>`}
+  </div>`;
+}).join("");
 
 // 타이핑 효과
 const line = [get("목표"), get("관심 분야") && `관심 분야: ${get("관심 분야")}`].filter(Boolean).join(" · ") || "";
