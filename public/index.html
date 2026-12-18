@@ -13,7 +13,8 @@
     --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px -12px rgba(60,40,140,.14);
   }
   *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:auto}
+  section{scroll-margin-top:60px}
   body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -236,6 +237,39 @@
     let cur = 0; secs.forEach((s,i) => { if(s.getBoundingClientRect().top < innerHeight*.4) cur = i; });
     links.forEach((a,i) => a.classList.toggle('on', i === cur));
   }, {passive:true});
+
+  // 버튼·메뉴를 누르면 부드럽게 미끄러지듯 이동
+  (function(){
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;   // 천천히 출발, 천천히 도착
+    let raf;
+    function glide(targetY){
+      cancelAnimationFrame(raf);
+      const startY = scrollY, dist = targetY - startY;
+      if (reduce || Math.abs(dist) < 2) { scrollTo(0, targetY); return; }
+      const dur = Math.min(1400, Math.max(700, Math.abs(dist) * .6));
+      const t0 = performance.now();
+      const stop = () => cancelAnimationFrame(raf);
+      addEventListener('wheel', stop, {once:true, passive:true});
+      addEventListener('touchstart', stop, {once:true, passive:true});
+      (function step(now){
+        const t = Math.min(1, (now - t0) / dur);
+        scrollTo(0, startY + dist * ease(t));
+        if (t < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        const el = id === '#top' ? document.body : document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        const y = id === '#top' ? 0 : el.getBoundingClientRect().top + scrollY - 60;
+        glide(y);
+        history.replaceState(null, '', id);
+      });
+    });
+  })();
 </script>
 </body>
 </html>
