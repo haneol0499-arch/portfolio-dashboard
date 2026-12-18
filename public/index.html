@@ -4,6 +4,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>조한얼 | 크리에이티브 스튜디오 포트폴리오</title>
+<link href="https://cdn.jsdelivr.net" rel="preconnect" crossorigin/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -80,19 +82,19 @@
             "margin": "3rem"
           },
           "fontFamily": {
-            "label-sm": ["Noto Sans", "Noto Sans KR", "sans-serif"],
-            "headline-lg-mobile": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
-            "body-lg": ["Noto Sans", "Noto Sans KR", "sans-serif"],
-            "headline-md": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
-            "headline-sm": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
-            "title-md": ["Noto Sans", "Noto Sans KR", "sans-serif"],
-            "label-md": ["Noto Sans", "Noto Sans KR", "sans-serif"],
-            "label-lg": ["Noto Sans", "Noto Sans KR", "sans-serif"],
-            "title-lg": ["Noto Sans", "Noto Sans KR", "sans-serif"],
-            "headline-lg": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
-            "display-lg": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
-            "display-lg-mobile": ["Space Grotesk", "Noto Sans KR", "sans-serif"],
-            "body-md": ["Noto Sans", "Noto Sans KR", "sans-serif"]
+            "label-sm": ["Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "headline-lg-mobile": ["Space Grotesk", "Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "body-lg": ["Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "headline-md": ["Space Grotesk", "Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "headline-sm": ["Space Grotesk", "Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "title-md": ["Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "label-md": ["Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "label-lg": ["Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "title-lg": ["Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "display-lg": ["Space Grotesk", "Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "display-lg-mobile": ["Space Grotesk", "Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"],
+            "body-md": ["Pretendard Variable", "Pretendard", "Noto Sans KR", "sans-serif"]
           },
           "fontSize": {
             "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
@@ -143,11 +145,28 @@
     }
     .studio-glow-cyan,.studio-glow-amber{opacity:.0}
     [class*="bg-surface-container-low"],[class*="bg-surface-container "]{
-      background-color:rgba(255,255,255,.08) !important;
-      -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
-      box-shadow:0 20px 50px -24px rgba(10,6,40,.6), inset 0 1px 0 rgba(255,255,255,.12);
+      background-color:rgba(255,255,255,.035) !important;
+      background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.02) 38%,rgba(255,255,255,.0) 62%,rgba(255,255,255,.08) 100%);
+      -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.22),
+        0 0 38px -6px rgba(167,139,250,.38),
+        0 24px 60px -28px rgba(34,211,238,.35),
+        inset 0 1px 0 rgba(255,255,255,.45),
+        inset 0 0 40px rgba(255,255,255,.05);
+      transition:box-shadow .4s ease, transform .4s cubic-bezier(.16,1,.3,1);
     }
-    [class*="border-outline-variant"]{border-color:rgba(255,255,255,.16) !important}
+    [class*="bg-surface-container-low"]:hover{
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.4),
+        0 0 60px -4px rgba(103,232,249,.5),
+        0 0 90px -10px rgba(244,114,182,.35),
+        inset 0 1px 0 rgba(255,255,255,.6),
+        inset 0 0 50px rgba(255,255,255,.08);
+    }
+    body,button,input{font-family:"Pretendard Variable","Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.01em}
+    h1,h2,h3,h4{letter-spacing:-.035em}
+    [class*="border-outline-variant"]{border-color:rgba(255,255,255,.2) !important}
     article:hover{transform:translateY(-4px)}
     article{transition:transform .4s cubic-bezier(.16,1,.3,1), border-color .3s}
     header{top:14px !important;width:calc(100% - 32px) !important;max-width:1180px;margin:14px auto 0;
