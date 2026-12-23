@@ -9,6 +9,7 @@
 ## 폴더 안내
 - `public/index.html`: 화면 본체
 - `public/shots/`: 작품 카드 그림
+- `public/og.png`: 카카오톡 공유 미리보기 그림
 - `public/webtoon/reaper-1/`: 웹툰 1화 읽기 페이지
 - `firebase.json`: 배포 설정
 
